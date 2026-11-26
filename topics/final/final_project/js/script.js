@@ -1,9 +1,8 @@
 /**
- * Title of Project
- * Author Name
+ * FERAL HORSE
+ * Laurel Tillier
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * Final project for CART 253 - right now all I know is that I want it to be about horses.
  */
 
 "use strict";
