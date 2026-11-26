@@ -10,7 +10,13 @@
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
-function setup() {
+
+let scene = undefined;
+
+async function setup() {
+createCanvas(1000,500);
+background(0);
+scene = await loadImage('assets/images/clown.png');
 
 }
 
@@ -19,5 +25,6 @@ function setup() {
  * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
 */
 function draw() {
+image(scene,0,0,2000,500);
 
 }
