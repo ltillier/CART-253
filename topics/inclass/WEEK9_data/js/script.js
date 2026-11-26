@@ -126,4 +126,10 @@ function draw() {
     pop();
     
     image(bee,mouseX,mouseY,100,100);
+
+    
+}
+
+function createFlower(stemX,stemY,stemW,stemH,petalWidth) {
+
 }
