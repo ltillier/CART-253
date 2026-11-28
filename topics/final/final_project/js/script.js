@@ -11,46 +11,41 @@
  * Create variables, create canvas and background, and load needed images
 */
 
-let scene = undefined;
-let sceneInfo ={
+let panorama = undefined;
+let panoramaInfo ={
     x:0,
     y:0
 }
 let horse = undefined;
 let horseInfo ={
-    x:100,
+    x:500,
     y:350
 }
 
 async function setup() {
 createCanvas(1000,500);
-scene = await loadImage('assets/images/clown.png');
+panorama = await loadImage('assets/images/clown.png');
 horse = await loadImage('assets/images/vecteezy_stunning-chestnut-horse-profile-isolated-brown-horse-image_59486868.png');
 background(0);
-noCursor();
 
 }
 
 
 /**
- * draws background, floor, and horse
+ * draws background, foreground, and horse
 */
 function draw() {
-image(scene,sceneInfo.x,sceneInfo.y,2000,500);
+    //background, test
+image(panorama,panoramaInfo.x,panoramaInfo.y,2000,500);
+//foreground, test
 rect(0,400,1000,100);
+//player horse, test
 image(horse,horseInfo.x,horseInfo.y,100,100);
-moveScene();
+
 }
 
-//moves the horse based on key movement
-function keyPressed(){
-    if(key==='d'){
-horseInfo.x+=1
-    }
-    if(key==='a'){
-horseInfo.x-=1
-    }
-}
+//moves the horse based on mouse movement
+//when the mouse is clicked, the horse moves. movement direction is based on mouse location
 
 //moves the background when the horse is close enough to the edge of the canvas
 function moveScene(){
@@ -58,3 +53,17 @@ function moveScene(){
         sceneInfo.x=sceneInfo.x-1
     }
 }
+
+
+function mouseClicked(){
+    //horse location is fixed, background location isn't
+    //clicking the mouse moves the background
+    //horse direction is decided by mouse location
+    //i dont need a function to determine horse direction bc subtracting mouseX from horseX returns the correct value
+    //how much does the background move
+    let moveDistance = horseInfo.x-mouseX;
+    panoramaInfo.x=panoramaInfo.x+moveDistance;
+
+    
+}
+
