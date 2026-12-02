@@ -1,17 +1,17 @@
-# CATCH THE UNICORN
+# Unicorn
 
 Laurel Tillier
 
-[View this project online](https://ltillier.github.io/CART-253/topics/prototypes/04_conditionals/conditionals_prototype_01_redo)
+[View this project online](URL_FOR_THE_RUNNING_PROJECT)
 
 ## Description
 
-This is the first prototype for Conditionals (week 5). Use the mouse to catch the unicorn, but note that it will move away if you go too fast or stay too close. 
+try to catch the unicorn by moving your mouse over it.
 
 ## Attribution
 
 > - This project uses [p5.js](https://p5js.org).
-> - The horse images were made by me on pixilart.com :P
+> - The horse images were made by me in Pixilart.com
 > - The clown image is a capture of the clown from the Apple emoji character set.
 > - The barking sound effect is "single dog bark 1" by crazymonke9 from freesound.org: https://freesound.org/people/crazymonke9/sounds/418107/
 
