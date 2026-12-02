@@ -11,22 +11,27 @@
  * Create variables, create canvas and background, and load needed images
 */
 
-let panorama = undefined;
-let panoramaInfo ={
-    x:0,
-    y:0
-}
-let horse = undefined;
-let horseInfo ={
-    x:500,
-    y:350
-}
+//variables parking lot
+
+//creating images
+let titleScreen = undefined;
+//specifically for testing my loading setup
+let blue = undefined;
+let green = undefined;
+let red = undefined;
+let purple = undefined;
+
+//setting the scene
+let scene = 'title'
 
 async function setup() {
 createCanvas(1000,500);
-panorama = await loadImage('assets/images/clown.png');
-horse = await loadImage('assets/images/vecteezy_stunning-chestnut-horse-profile-isolated-brown-horse-image_59486868.png');
-background(0);
+background(250);
+
+titleScreen = await loadImage('assets/images/clown.png');
+blue = await loadImage('assets/images/loading/test/hes_blu.png');
+green = await loadImage('assets/images/loading/test/hes_geen.png');
+red = await loadImage('assets/images/loading/test/hes_rojo.png');
 
 }
 
@@ -35,35 +40,19 @@ background(0);
  * draws background, foreground, and horse
 */
 function draw() {
-    //background, test
-image(panorama,panoramaInfo.x,panoramaInfo.y,2000,500);
-//foreground, test
-rect(0,400,1000,100);
-//player horse, test
-image(horse,horseInfo.x,horseInfo.y,100,100);
+
+//title scene
+if(scene==='title'){
+image(titleScreen,0,0,500,500);
+}
+if(scene==='charCreate'){
+image(blue,0,0,100,100);
+}
+if(scene==='loading'){
 
 }
-
-//moves the horse based on mouse movement
-//when the mouse is clicked, the horse moves. movement direction is based on mouse location
-
-//moves the background when the horse is close enough to the edge of the canvas
-function moveScene(){
-    if(horseInfo.x>500){
-        sceneInfo.x=sceneInfo.x-1
-    }
 }
 
-
-function mouseClicked(){
-    //horse location is fixed, background location isn't
-    //clicking the mouse moves the background
-    //horse direction is decided by mouse location
-    //i dont need a function to determine horse direction bc subtracting mouseX from horseX returns the correct value
-    //how much does the background move
-    let moveDistance = horseInfo.x-mouseX;
-    panoramaInfo.x=panoramaInfo.x+moveDistance;
-
-    
+function mousePressed(){
+    scene = 'charCreate'
 }
-
