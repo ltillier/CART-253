@@ -21,12 +21,22 @@ let geen = undefined;
 let rojo = undefined;
 let purple = undefined;
 let test = undefined;
+//test image for background of open world
+let testbackground = undefined;
+let testview={
+    x:0,
+    y:0
+}
+let player={
+    x:500,
+    y:400
+}
 
 //creating data
 let horseData = undefined;
 
 //setting the scene
-let scene = 'title'
+let scene = 'panorama'
 
 async function setup() {
 createCanvas(1000,500);
@@ -38,6 +48,8 @@ geen = await loadImage('assets/images/loading/test/hes_geen.png');
 rojo = await loadImage('assets/images/loading/test/hes_rojo.png');
 test = await loadImage('assets/images/loading/test/hes_rainbow.gif');
 purple = await loadImage('assets/images/loading/test/why_he_ourple.png');
+
+testbackground = await loadImage('assets/images/background/background_placeholder.jpg');
 
 horseData = await loadJSON('assets/data/facts.json');
 
@@ -62,16 +74,15 @@ background(250);
 loadScene();
 }
 if(scene==='panorama'){
-    background(250);
     openWorld();
 }
 
 }
 
-function mousePressed(){
-    scene = 'panorama'
+// function mousePressed(){
+//     scene = 'panorama'
 
-}
+// }
 
     let loaded = false
     let a = 0;
@@ -111,11 +122,22 @@ function loadScene(){
 
 //function that sets up the world you can play in
 function openWorld(){
+    //standin for background
+    image(testbackground,testview.x,0,2000,500);
     //standin for the player horse
     fill(0);
-    ellipse(width/2,400,50);
+    ellipse(player.x,player.y,50);
+
+
 }
+
+function mouseClicked(){
+    let d = mouseX-player.x;
+    testview.x=testview.x+d;
+}
+
 //function that draws the player horse
 function drawPlayer(){
 
 }
+
