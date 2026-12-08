@@ -43,7 +43,6 @@ horseData = await loadJSON('assets/data/facts.json');
 
 }
 
-
 /**
  * draws background, foreground, and horse
 */
@@ -62,23 +61,25 @@ if(scene==='loading'){
 background(250);
 loadScene();
 }
+if(scene==='panorama'){
+    background(250);
+    openWorld();
+}
+
 }
 
 function mousePressed(){
-    scene = 'loading'
+    scene = 'panorama'
+
 }
 
     let loaded = false
     let a = 0;
-    let b = 50;
+    let b = 24;
 
 function loadScene(){
     //sets the framerate to 24fps
     frameRate(24);
-
-    //choose a random horse fact
-    let horseFact = random(horseData.facts);
-    console.log(horseFact);
 
     //conditional for if its done loading
     //if loading is done, display a static image
@@ -88,14 +89,33 @@ function loadScene(){
     //if loading is not done, display a gif and text
     else{
         image(test,0,0,250,250);
-        text(horseFact,250,250,100,100);
+        // text(horseFact,50,250,200,100);
     }
 
+    //loading time is decided based on variables
     if(a>=b){
         loaded = true;
     }
     else{
         a++;
     }
+
+}
+
+// //function to choose a random horse fact
+// //ideally, if im not fucking it up, this will be called once, meaning I'll get ONE horse fact
+// function getHorseFact(){
+//     let horseFact = random(horseData.facts);
+//     return horseFact;
+// }
+
+//function that sets up the world you can play in
+function openWorld(){
+    //standin for the player horse
+    fill(0);
+    ellipse(width/2,400,50);
+}
+//function that draws the player horse
+function drawPlayer(){
 
 }
