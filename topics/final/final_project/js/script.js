@@ -128,16 +128,42 @@ function openWorld(){
     fill(0);
     ellipse(player.x,player.y,50);
 
+    if(isMoving===true){
+        testview.x = testview.x+1;
+    }
 
 }
 
-function mouseClicked(){
-    let d = mouseX-player.x;
-    testview.x=testview.x+d;
+// function mouseClicked(){
+//     let d = mouseX-player.x;
+//     testview.x=testview.x+d;
+// }
+
+let isMoving = false;
+
+//scene moves based on mouse click - when mouse button released, scene moves accordingly
+function mouseReleased(){
+    move();
 }
 
-//function that draws the player horse
-function drawPlayer(){
+function move(){
+    //determine distance to move (from function)
+    let d = checkDistance();
 
+    //set target to move towards
+    let targetX = testview.x+d
+    //move if position is not at target
+    if(testview.x<targetX){
+        isMoving = true;
+    }
+    //stop moving once target position is reached
+    if(testview.x>=targetX){
+        isMoving = false;
+    }
+    console.log(isMoving);
 }
 
+function checkDistance(){
+    let d = mouseX-player.x
+    return d;
+}
