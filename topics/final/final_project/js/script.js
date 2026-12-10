@@ -113,12 +113,6 @@ function loadScene(){
 
 }
 
-// //function to choose a random horse fact
-// //ideally, if im not fucking it up, this will be called once, meaning I'll get ONE horse fact
-// function getHorseFact(){
-//     let horseFact = random(horseData.facts);
-//     return horseFact;
-// }
 
 //function that sets up the world you can play in
 function openWorld(){
@@ -127,43 +121,103 @@ function openWorld(){
     //standin for the player horse
     fill(0);
     ellipse(player.x,player.y,50);
-
-    if(isMoving===true){
-        testview.x = testview.x+1;
-    }
+    moving();
 
 }
 
-// function mouseClicked(){
-//     let d = mouseX-player.x;
-//     testview.x=testview.x+d;
-// }
-
+//floating global variables (probably an issue)
 let isMoving = false;
+let isMovingLeft = false;
+let isMovingRight = false;
+let d;
+let targetX;
+let x;
 
 //scene moves based on mouse click - when mouse button released, scene moves accordingly
 function mouseReleased(){
-    move();
+    isMoving = true;
+    //determine distance to move (from function)
+    d = checkDistance();
+    //determine target x coordinate for background
+    targetX = testview.x+d;
+
+    //testing negative thingy ahahah
+    x = abs(d)/d;
+    console.log(d,testview.x,targetX,x);
+
 }
+
+//new function for moving that I will test
+function moving(){
+    //only run this if the mouse is clicked/if isMoving is true!
+    if(isMoving===true){
+        //move it
+        //move the background to the right (positive)
+        if(x>0){
+            if(testview.x<targetX){
+                testview.x+=1;
+            }
+            if(testview.x>=targetX){
+                isMoving = false;
+            }
+        }
+        //move background to the left (negative)
+        if(x<0){
+            if(testview.x>targetX){
+                testview.x-=1;
+            }
+            if(testview.x<=targetX){
+                isMoving = false;
+            }
+        }
+    }
+}
+
 
 function move(){
-    //determine distance to move (from function)
-    let d = checkDistance();
 
+    
     //set target to move towards
-    let targetX = testview.x+d
-    //move if position is not at target
-    if(testview.x<targetX){
-        isMoving = true;
+    let targetLeft = testview.x+d
+    let targetRight = testview.x-d
+
+    //set movement (based on left or right)
+    //moves canvas RIGHT to make it LOOK LIKE we're moving LEFT
+    if(isMovingLeft===true){
+        testview.x+=1;
     }
-    //stop moving once target position is reached
-    if(testview.x>=targetX){
-        isMoving = false;
+    //moves canvas left to appear that player is moving right
+    if(isMovingRight===true){
+        testview.x-=1;
     }
-    console.log(isMoving);
+
+    //determine whether player is moving left or right
+    //if the mouse is to the right, move the canvas LEFT (negative)
+    if(d>0){
+        //move the scene left
+        if(testview.x>targetRight){
+            isMovingRight = true;
+        }
+        if(testview.x<=targetRight){
+            isMovingRight = false;
+            isMoving = false;
+        }
+    }
+    if(d<0){
+        //move the scene right
+        if(testview.x<targetLeft){
+            isMovingLeft = true;
+        }
+        if(testview.x>=targetLeft){
+            isMovingLeft = false;
+        }
+    }
 }
 
+//function to check the distance between horse and mouse; returns it negative :P
 function checkDistance(){
     let d = mouseX-player.x
-    return d;
+    return -d;
 }
+
+
