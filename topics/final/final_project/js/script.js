@@ -27,13 +27,19 @@ let testview={
     x:0,
     y:0
 }
-let player={
+let horse={
     x:500,
-    y:400
+    y:400,
+    size:50,
+    fill:{
+        idle:0,
+        moving:255
+    }
 }
 
 //creating data
-let horseData = undefined;
+let horseData;
+let spriteData;
 
 //setting the scene
 let scene = 'panorama'
@@ -52,7 +58,7 @@ purple = await loadImage('assets/images/loading/test/why_he_ourple.png');
 testbackground = await loadImage('assets/images/background/background_placeholder.jpg');
 
 horseData = await loadJSON('assets/data/facts.json');
-
+spriteData = await loadJSON('assets/data/sprites.json');
 }
 
 /**
@@ -75,6 +81,7 @@ loadScene();
 }
 if(scene==='panorama'){
     openWorld();
+    gait = "idle"
 }
 
 }
@@ -119,22 +126,34 @@ function openWorld(){
     //standin for background
     image(testbackground,testview.x,0,2000,500);
     //standin for the player horse
-    fill(0);
-    ellipse(player.x,player.y,50);
+    drawHorse();
     moving();
+        //p sure that the json thing is just more work than loading images (unless i figure out base64)
+    // //testing sprite loading w json
+    // let testSprite = spriteData.sprites[0].path;
+
 
 }
 
 //floating global variables (probably an issue)
 let isMoving = false;
-let isMovingLeft = false;
-let isMovingRight = false;
 let d;
 let targetX;
 let x;
+let timeStart;
+let timePressed;
+let gait;
+
+function mousePressed(){
+    timeStart = millis();
+
+}
 
 //scene moves based on mouse click - when mouse button released, scene moves accordingly
 function mouseReleased(){
+    //record time between press and release
+    timePressed = millis() - timeStart;
+
     isMoving = true;
     //determine distance to move (from function)
     d = checkDistance();
@@ -143,7 +162,6 @@ function mouseReleased(){
 
     //testing negative thingy ahahah
     x = abs(d)/d;
-    console.log(d,testview.x,targetX,x);
 
 }
 
@@ -170,54 +188,73 @@ function moving(){
                 isMoving = false;
             }
         }
+        //change the color
+        horseColor = horse.fill.moving;
     }
+    else{
+        horseColor = horse.fill.idle;
+    }
+    
 }
 
 
-function move(){
+// function move(){
 
     
-    //set target to move towards
-    let targetLeft = testview.x+d
-    let targetRight = testview.x-d
+//     //set target to move towards
+//     let targetLeft = testview.x+d
+//     let targetRight = testview.x-d
 
-    //set movement (based on left or right)
-    //moves canvas RIGHT to make it LOOK LIKE we're moving LEFT
-    if(isMovingLeft===true){
-        testview.x+=1;
-    }
-    //moves canvas left to appear that player is moving right
-    if(isMovingRight===true){
-        testview.x-=1;
-    }
+//     //set movement (based on left or right)
+//     //moves canvas RIGHT to make it LOOK LIKE we're moving LEFT
+//     if(isMovingLeft===true){
+//         testview.x+=1;
+//     }
+//     //moves canvas left to appear that player is moving right
+//     if(isMovingRight===true){
+//         testview.x-=1;
+//     }
 
-    //determine whether player is moving left or right
-    //if the mouse is to the right, move the canvas LEFT (negative)
-    if(d>0){
-        //move the scene left
-        if(testview.x>targetRight){
-            isMovingRight = true;
-        }
-        if(testview.x<=targetRight){
-            isMovingRight = false;
-            isMoving = false;
-        }
-    }
-    if(d<0){
-        //move the scene right
-        if(testview.x<targetLeft){
-            isMovingLeft = true;
-        }
-        if(testview.x>=targetLeft){
-            isMovingLeft = false;
-        }
-    }
-}
+//     //determine whether player is moving left or right
+//     //if the mouse is to the right, move the canvas LEFT (negative)
+//     if(d>0){
+//         //move the scene left
+//         if(testview.x>targetRight){
+//             isMovingRight = true;
+//         }
+//         if(testview.x<=targetRight){
+//             isMovingRight = false;
+//             isMoving = false;
+//         }
+//     }
+//     if(d<0){
+//         //move the scene right
+//         if(testview.x<targetLeft){
+//             isMovingLeft = true;
+//         }
+//         if(testview.x>=targetLeft){
+//             isMovingLeft = false;
+//         }
+//     }
+// }
 
 //function to check the distance between horse and mouse; returns it negative :P
 function checkDistance(){
-    let d = mouseX-player.x
+    let d = mouseX-horse.x
     return -d;
 }
 
+//function to control/display horse gait
+function horseGait(){
+    if(gait==="idle"){
+        //horse is standing...
+    }
+}
+let horseColor = horse.fill.idle;
+function drawHorse(){
+    fill(horseColor);
+    ellipse(horse.x,horse.y,horse.size);
+}
 
+
+//how to store info for horse movement??? I could do erm. I could do a json file? can i do that?

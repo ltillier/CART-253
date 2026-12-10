@@ -1,0 +1,9 @@
+{
+    "description":"Visual representations of horse behavior, probably in .gif format",
+    "sprites":[
+        {
+            "name": "test",
+            "path":"/assets/images/clown.png"
+        }
+    ]
+}
