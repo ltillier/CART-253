@@ -198,46 +198,6 @@ function moving(){
 }
 
 
-// function move(){
-
-    
-//     //set target to move towards
-//     let targetLeft = testview.x+d
-//     let targetRight = testview.x-d
-
-//     //set movement (based on left or right)
-//     //moves canvas RIGHT to make it LOOK LIKE we're moving LEFT
-//     if(isMovingLeft===true){
-//         testview.x+=1;
-//     }
-//     //moves canvas left to appear that player is moving right
-//     if(isMovingRight===true){
-//         testview.x-=1;
-//     }
-
-//     //determine whether player is moving left or right
-//     //if the mouse is to the right, move the canvas LEFT (negative)
-//     if(d>0){
-//         //move the scene left
-//         if(testview.x>targetRight){
-//             isMovingRight = true;
-//         }
-//         if(testview.x<=targetRight){
-//             isMovingRight = false;
-//             isMoving = false;
-//         }
-//     }
-//     if(d<0){
-//         //move the scene right
-//         if(testview.x<targetLeft){
-//             isMovingLeft = true;
-//         }
-//         if(testview.x>=targetLeft){
-//             isMovingLeft = false;
-//         }
-//     }
-// }
-
 //function to check the distance between horse and mouse; returns it negative :P
 function checkDistance(){
     let d = mouseX-horse.x
@@ -254,6 +214,29 @@ let horseColor = horse.fill.idle;
 function drawHorse(){
     fill(horseColor);
     ellipse(horse.x,horse.y,horse.size);
+
+    //testing conditional for displaying horse gaits
+    if(isMoving===true){
+        //use .gif to show movement
+        //if background is moving right (horse 'moving' left)
+        if(x>0){
+            //play gif of horse walking left
+        }
+        //if background is moving left
+        if(x<0){
+            //play gif of horse walking right
+            playSprite(blu);
+        }
+    }
+    //if isMoving is false... aka horse is still
+    else{
+        //use .gif to show idle animation
+    }
+}
+
+//testing function to act as template for various .gifs
+function playSprite(sprite){
+    image(sprite,horse.x,horse.y,100,100);
 }
 
 
