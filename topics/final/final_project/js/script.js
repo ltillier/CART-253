@@ -2,7 +2,8 @@
  * FERAL HORSE
  * Laurel Tillier
  * 
- * Final project for CART 253 - right now all I know is that I want it to be about horses.
+ * Final project for CART 253 - click the mouse to move a feral horse around the canvas.
+ * The horse moves faster if you click for longer, and moves as far as you click. 
  */
 
 "use strict";
@@ -15,12 +16,7 @@
 
 //creating images
 let titleScreen = undefined;
-//specifically for testing my loading setup
-let blu = undefined;
-let geen = undefined;
-let rojo = undefined;
-let purple = undefined;
-let test = undefined;
+
 //test image for background of open world
 let testbackground = undefined;
 let testview={
@@ -37,7 +33,7 @@ let idle = undefined;
 
 let horse={
     x:500,
-    y:400,
+    y:200,
     size:50,
 }
 
@@ -48,23 +44,16 @@ let fact;
 //setting the scene
 let scene = 'title'
 
-// //testing array for scenes so progression makes sense
-// let scenes = ["title","loading","loaded","panorama"];
-// let sceneIndex = 1;
-
 async function setup() {
-createCanvas(1000,500);
+    //creates a wide, short canvas
+createCanvas(1000,300);
 background(250);
 
 titleScreen = await loadImage('assets/images/clown.png');
-blu = await loadImage('assets/images/loading/test/hes_blu.png');
-geen = await loadImage('assets/images/loading/test/hes_geen.png');
-rojo = await loadImage('assets/images/loading/test/hes_rojo.png');
-test = await loadImage('assets/images/loading/test/hes_rainbow.gif');
-purple = await loadImage('assets/images/loading/test/why_he_ourple.png');
 
 idle = await loadImage('assets/images/sprites/idle.gif');
 
+//loading images for walk animation
 walkLeft = await loadImage('assets/images/sprites/walk_left.gif');
 walkRight = await loadImage('assets/images/sprites/walk_right.gif');
 
@@ -80,11 +69,10 @@ horseData = await loadJSON('assets/data/facts.json');
 }
 
 /**
- * draws background, foreground, and horse
+ * draws different scenes based on a variable controlled by mouseReleased
 */
 function draw() {
 
-//title scene
 if(scene==='title'){
 image(titleScreen,0,0,500,500);
 }
@@ -103,12 +91,7 @@ loadedScreen();
 if(scene==='panorama'){
     openWorld();
 }
-
 }
-
-
-
-
 
 
 //function that sets up the world you can play in
@@ -119,8 +102,6 @@ function openWorld(){
     drawHorse();
     //determines whether horse is moving (and in what direction), and how long
     moving();
-    console.log(facingLeft, turning, isMoving, movingLeft, testview.x, targetX);
-
 }
 
 //floating global variables (probably an issue)
@@ -130,6 +111,7 @@ let targetX;
 let movingLeft;
 let timeStart;
 let timePressed;
+let loadTime;
 let gait;
 let facingLeft = false;
 let turning = false;
@@ -139,6 +121,9 @@ function mousePressed(){
 
     //get a random horse fact for the loading screen specifically
     fact = random(horseData.facts);
+
+    //picks random integer to determine time spent on 'loading' scene
+    loadTime = int(random(1000,5000));
 
 }
 
@@ -154,12 +139,10 @@ function mouseReleased(){
     //determine target X coordinate for background
     targetX = int(testview.x + d);
 
-    //pick random horse fact
-
     //scene transitions
     if(scene==="title"){
         scene = "loading";
-        setTimeout(itsLoaded, 4000);
+        setTimeout(itsLoaded, loadTime);
     }
     if(scene==="loaded"){
         scene = "panorama";
@@ -167,16 +150,23 @@ function mouseReleased(){
     if(scene ==="panorama"){
         isMoving = true;
     }
+
+    //is the horse moving left?
     movingLeft = abs(d)/d > 0;
 
 }
 
-//callback function for loading :P
+// function getLoadtime(){
+//     let loadTime = random(1000,5000);
+//     return loadTime;
+// }
+
+//callback function for loading
 function itsLoaded(){
     scene = "loaded"
 }
 
-//function that determines whether the background is moving
+//function that determines whether the background is moving, to where, and how fast
 function moving(){
     //only run this if the mouse is clicked/if isMoving is true!
     if(isMoving===true && !turning){
@@ -187,10 +177,6 @@ function moving(){
             if(facingLeft===true){
                 myfunction();
             }
-            //otherwise, delay the background movement so it matches the turn time
-            else{
-                // setTimeout(myfunction(),2500);
-            }
         }
         else {
         // //if you want the horse to 'move' right aka background goes left aka -
@@ -199,15 +185,11 @@ function moving(){
             if(facingLeft===false){
                 myfunction();
             }
-            //otherwise delay bg movement to sync with turn time
-            else{
-                // setTimeout(myfunction(),2500);  
-            }
         }
     }
 }
 
-// moves background left or right depending on whether targetx is to the left or right of testview.x
+//determines whether to move the background left, right, or to stop movement
 function myfunction(){
     if(testview.x < targetX && facingLeft === true){
         moveBackground(1);
@@ -220,7 +202,7 @@ function myfunction(){
     }
 }
 
-//moves background at different speeds depending on timePressed
+//moves background at different speeds depending on timePressed (matches with drawHorse function!)
 function moveBackground(direction){
     if(timePressed<1000){
         testview.x+=1*direction;
@@ -242,7 +224,7 @@ function checkDistance(){
     return -d;
 }
 
-//new drawHorse function that hopefully works both ways
+//draws the horse based on what it is 'doing' - separate animations will play based on movement, direction, speed
 function drawHorse(){
     if(isMoving===true){
         if(movingLeft === true){
@@ -278,7 +260,7 @@ function drawHorse(){
 
 //determines what gif is used to show horse moving to the left
 function moveLeft(){
-
+    //if the horse is walking, its not turning
     turning = false;
 
     //the horse is facing left
@@ -295,8 +277,9 @@ function moveLeft(){
     }
 }
 
+//determines what gif is used to show horse movement towards the right
 function moveRight(){
-
+    //if the horse is walking, its not turning
     turning = false;
 
     //the horse is facing right
@@ -314,16 +297,10 @@ function moveRight(){
     }
 }
 
-//testing function to act as template for various .gifs
+//factory function to draw horse gifs
 function playSprite(sprite){
     image(sprite,horse.x,horse.y,120,100);
 }
-
-// //function for random horse fact for loading screen :P
-// function pickFact(){
-//     let fact = random(horseData.facts);
-//     return fact;
-// }
 
 // //function for random load time
 // function loadTime(){
@@ -331,67 +308,7 @@ function playSprite(sprite){
 //     return loadTime;
 // }
 
-// let fact;
-
-// function mouseClicked(){
-//     b = loadTime();
-//     fact = pickFact();
-
-// }
-
-// function loadScene(){
-//     //set framerate to 24fps
-//     frameRate(24);
-//     //conditional for loading
-//     if(loaded===true){
-//         image(purple,0,0,500,500);
-//     }
-//     else{
-//         image(test,0,0,500,500);
-//         text(fact,width/2,height/2);
-//     }
-
-//     //loading time is decided based on variables
-//     if(a>=b){
-//         loaded = true;
-//     }
-//     else{
-//         a++;
-//     }
-
-
-// }
-
-
-
-// function loadScene(){
-//     //sets the framerate to 24fps
-//     frameRate(24);
-
-//     image(test,0,0,500,500);
-//     //conditional for if its done loading
-//     //if loading is done, display a static image
-//     // if(loaded===true){
-//     //     // image(purple,0,0,500,500);
-//     // }
-//     // //if loading is not done, display a gif and text
-//     // else{
-//     //     image(test,0,0,500,500);
-//     //     // text(horseFact,50,250,200,100);
-//     // }
-
-//     // //loading time is decided based on variables
-//     // if(a>=b){
-//     //     loaded = true;
-//     // }
-//     // else{
-//     //     a++;
-//     // }
-
-// }
-
-
-
+//displays when the scene is 'loading', displays gif and text
 function loadingScreen(){
     frameRate(24);
 
@@ -400,6 +317,7 @@ function loadingScreen(){
     text(fact,300,300);
 }
 
+//displays when the scene is done 'loading'
 function loadedScreen(){
     text("click to continue to Open World",200,400,300,500);
 }
