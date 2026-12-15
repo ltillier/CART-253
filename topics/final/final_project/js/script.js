@@ -28,7 +28,8 @@ let testview={
     y:0
 }
 //testing my walk animation
-let walk = undefined;
+let walkLeft = undefined;
+let walkRight = undefined;
 let trot = undefined;
 let canter = undefined;
 let turn = undefined;
@@ -63,7 +64,10 @@ test = await loadImage('assets/images/loading/test/hes_rainbow.gif');
 purple = await loadImage('assets/images/loading/test/why_he_ourple.png');
 
 idle = await loadImage('assets/images/sprites/idle.gif');
-walk = await loadImage('assets/images/sprites/walk.gif');
+
+walkLeft = await loadImage('assets/images/sprites/walk_left.gif');
+walkRight = await loadImage('assets/images/sprites/walk_right.gif');
+
 trot  = await loadImage('assets/images/sprites/walk_test.gif');
 canter = await loadImage('assets/images/sprites/canter.gif');
 turn = await loadImage('assets/images/sprites/turn.gif');
@@ -115,7 +119,7 @@ function openWorld(){
     drawHorse();
     //determines whether horse is moving (and in what direction), and how long
     moving();
-    console.log(facingLeft, turning);
+    console.log(facingLeft, turning, isMoving, movingLeft, testview.x, targetX);
 
 }
 
@@ -123,11 +127,11 @@ function openWorld(){
 let isMoving = false;
 let d;
 let targetX;
-let x;
+let movingLeft;
 let timeStart;
 let timePressed;
 let gait;
-let facingLeft = undefined;
+let facingLeft = false;
 let turning = false;
 
 function mousePressed(){
@@ -148,7 +152,7 @@ function mouseReleased(){
     //calculate distance between mouseX and playerX
     d = checkDistance();
     //determine target X coordinate for background
-    targetX = int(testview.x+d);
+    targetX = int(testview.x + d);
 
     //pick random horse fact
 
@@ -162,9 +166,8 @@ function mouseReleased(){
     }
     if(scene ==="panorama"){
         isMoving = true;
-        facingLeft = false;
     }
-    x = abs(d)/d;
+    movingLeft = abs(d)/d > 0;
 
 }
 
@@ -176,10 +179,10 @@ function itsLoaded(){
 //function that determines whether the background is moving
 function moving(){
     //only run this if the mouse is clicked/if isMoving is true!
-    if(isMoving===true){
+    if(isMoving===true && !turning){
         //move it
         //if you want the horse to 'move' left aka background goes right aka +
-        if(targetX>0){
+        if(movingLeft === true){
             //if the horse is facing left already aka no turn animation needed
             if(facingLeft===true){
                 myfunction();
@@ -189,8 +192,9 @@ function moving(){
                 // setTimeout(myfunction(),2500);
             }
         }
-        //if you want the horse to 'move' right aka background goes left aka -
-        if(targetX<0){
+        else {
+        // //if you want the horse to 'move' right aka background goes left aka -
+        // if(targetX<0){
             //if the horse is facing right already aka no delay needed
             if(facingLeft===false){
                 myfunction();
@@ -241,11 +245,11 @@ function checkDistance(){
 //new drawHorse function that hopefully works both ways
 function drawHorse(){
     if(isMoving===true){
-        if(x>0){
+        if(movingLeft === true){
             if(facingLeft===true){
                 moveLeft();
             }
-            if(facingLeft===false){
+            else {
                 playSprite(turn);
                 if(turning === false){
                     setTimeout(moveLeft,3000);
@@ -254,11 +258,11 @@ function drawHorse(){
                 
             }
         }
-        if(x<0){
+        if(movingLeft === false){
             if(facingLeft===false){
                 moveRight();
             }
-            if(facingLeft===true){
+            else {
                 playSprite(turn);
                 if(turning === false){                
                     setTimeout(moveRight, 3000);
@@ -281,7 +285,7 @@ function moveLeft(){
     facingLeft = true;
 
     if(timePressed<1000){
-        playSprite(walk);
+        playSprite(walkLeft);
     }
     if(timePressed>1000 && timePressed<2000){
         playSprite(trot);
@@ -300,7 +304,7 @@ function moveRight(){
 
     //picks gif based on time between press and release
     if(timePressed<1000){
-        playSprite(walk);
+        playSprite(walkRight);
     }
     if(timePressed>1000 && timePressed<2000){
         playSprite(trot);
