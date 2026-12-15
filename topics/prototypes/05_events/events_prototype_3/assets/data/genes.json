@@ -1,0 +1,77 @@
+{
+    "description":"genes affecting horse coat color and pattern. Wild type will be first position in array.",
+        "genes":
+        [
+            {
+                "pigments":
+                [
+                    {
+                        "name": "MCR1",
+                        "description":"controls expression of pigment - red or black.",
+                        "alleles":
+                            [
+                                "E/E","E/e","e/e"
+                            ]
+
+                    },
+                    {
+                        "name": "agouti",
+                        "description": "controls distribution of black pigment.",
+                        "alleles":
+                            [ "A/A", "A/a","a/a"
+                            ],
+                        "expressions":
+                        [
+                            255,0
+                        ]
+                    }
+                
+                ]
+            },
+            {
+                "dilution":
+                [
+                    {
+                        "name": "cream",
+                        "description": "Dominant. Reduces both red and black pigment, with a dosage effect - two copies of the gene produce a more pronounced dilution. Shares a location with Pearl",
+                        "alleles":
+                        [
+                            "n/n","n/Cr","Cr/Cr"
+                        ]
+                    },
+                    {
+                        "name": "pearl",
+                        "description": "Recessive. Reduces all pigment with a dosage effect. Combines with cream.",
+                        "alleles":
+                        [
+                            "n/n","Cr/Prl","Prl/Prl"
+                        ]
+                    },
+                    {
+                        "name": "champagne",
+                        "description": "dominant, dilutes pigment from black to brown and red to gold",
+                        "alleles":
+                        [
+                            "n/n","n/Ch","Ch/Ch"
+                        ]
+                    },
+                    {
+                        "name": "silver",
+                        "description": "dominant, lightens black pigment, not red, and lightens mane and tail significantly. Horses with mutation have MCOA, homozygous is more pronounced (this is a bad thing",
+                        "alleles": 
+                        [
+                            "n/n","n/Z","Z/Z"
+                        ]
+                    },
+                    {
+                        "name": "dun",
+                        "description": "dominant, dilutes all pigments but doesn't affect the points. Also is associated with primitive markings! There is an allele that contributes markings but not dun...",
+                        "alleles":
+                        [
+                            "D/D","D/nd1","D/nd2","nd1/nd1","nd1/nd2","nd2/nd2"
+                        ]
+                    }
+                ]
+            }
+        ]
+}

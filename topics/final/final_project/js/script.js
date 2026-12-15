@@ -38,15 +38,11 @@ let horse={
     x:500,
     y:400,
     size:50,
-    fill:{
-        idle:0,
-        moving:255
-    }
 }
 
-//creating data
+//testing json for fun horse facts
 let horseData;
-let spriteData;
+let fact;
 
 //setting the scene
 let scene = 'title'
@@ -76,14 +72,14 @@ turn = await loadImage('assets/images/sprites/turn.gif');
 testbackground = await loadImage('assets/images/background/background_placeholder.jpg');
 
 horseData = await loadJSON('assets/data/facts.json');
-spriteData = await loadJSON('assets/data/sprites.json');
+
 }
 
 /**
  * draws background, foreground, and horse
 */
 function draw() {
-    
+
 //title scene
 if(scene==='title'){
 image(titleScreen,0,0,500,500);
@@ -91,12 +87,13 @@ image(titleScreen,0,0,500,500);
 
 if(scene==='loading'){
 background(250);
-loadScene();
+loadingScreen();
+
 }
 
 if(scene==='loaded'){
 background(250);
-image(blu,0,0,100,100);
+loadedScreen();
 }
 
 if(scene==='panorama'){
@@ -129,11 +126,17 @@ let x;
 let timeStart;
 let timePressed;
 let gait;
+let facingLeft = undefined;
+let targetLeft = undefined;
 
 function mousePressed(){
     timeStart = millis();
 
+    //get a random horse fact for the loading screen specifically
+    fact = random(horseData.facts);
+
 }
+
 
 //scene moves based on mouse click - when mouse button released, scene moves accordingly
 // function mouseReleased(){
@@ -171,23 +174,35 @@ function mouseReleased(){
     //determine target X coordinate for background
     targetX = testview.x+d;
 
+    //pick random horse fact
+
     //scene transitions
     if(scene==="title"){
         scene = "loading";
-        setTimeout(myfunction, 3000);
+        setTimeout(itsLoaded, 4000);
     }
     if(scene==="loaded"){
         scene = "panorama";
     }
     if(scene ==="panorama"){
         isMoving = true;
+        facingLeft = false;
     }
     x = abs(d)/d;
+
+    if(x>0){
+        targetLeft = true;
+    }
+    if(x<0){
+        targetLeft = false;
+    }
 }
 
 
+
+
 //callback function for loading :P
-function myfunction(){
+function itsLoaded(){
     scene = "loaded"
 }
 
@@ -197,13 +212,16 @@ function moving(){
     if(isMoving===true){
         //move it
         //move the background to the right (positive)
-        if(x>0){
+        if(x>0 && facingLeft === false){
             if(testview.x<targetX){
                 testview.x+=1;
             }
             if(testview.x>=targetX){
                 isMoving = false;
             }
+        }
+        if(x>0 && facingLeft===true){
+            
         }
         //move background to the left (negative)
         if(x<0){
@@ -218,45 +236,118 @@ function moving(){
     
 }
 
+function myFunction(){
+    
+    if(x>0 && facingLeft === false){
+            if(testview.x<targetX){
+                testview.x+=1;
+            }
+            if(testview.x>=targetX){
+                isMoving = false;
+            }
+        }
+}
+
 
 //function to check the distance between horse and mouse; returns it negative :P
 function checkDistance(){
-    let d = mouseX-horse.x
+    let d = mouseX-horse.x;
     return -d;
 }
 
-let horseColor = horse.fill.idle;
 
-function drawHorse(){
-    // fill(horseColor);
-    // ellipse(horse.x,horse.y,horse.size);
 
-    //testing conditional for displaying horse gaits
-    if(isMoving===true){
-        //use .gif to show movement
-        //if background is moving right (horse 'moving' left)
-        if(x>0){
-            //play gif of horse walking left
-        }
-        //if background is moving left
-        if(x<0){
-            //play gif of horse walking right
-            if(timePressed<2000){
-                playSprite(walk);
-            }
-            else if(timePressed<4000 && timePressed>2000){
-                playSprite(trot);
-            }
-            else if(timePressed>4000){
-                playSprite(canter);
-            }
+// function drawHorse(){
+//     // fill(horseColor);
+//     // ellipse(horse.x,horse.y,horse.size);
+
+//     //testing conditional for displaying horse gaits
+//     if(isMoving===true){
+//         //use .gif to show movement
+//         //if background is moving right (horse 'moving' left)
+//         if(x>0){
+//             //play gif of horse walking left
+//         }
+//         //if background is moving left
+//         if(x<0){
+//             //play gif of horse walking right
+//             if(timePressed<2000){
+//                 playSprite(walk);
+//             }
+//             else if(timePressed<4000 && timePressed>2000){
+//                 playSprite(trot);
+//             }
+//             else if(timePressed>4000){
+//                 playSprite(canter);
+//             }
             
+//         }
+//     }
+//     //if isMoving is false... aka horse is still
+//     else{
+//         //use .gif to show idle animation
+//         playSprite(idle);
+//     }
+// }
+
+//new drawHorse function that hopefully works both ways
+function drawHorse(){
+    if(isMoving===true){
+        if(x>0){
+            if(facingLeft===true){
+                moveLeft();
+            }
+            if(facingLeft===false){
+                playSprite(turn);
+                setTimeout(moveLeft,3000);
+            }
+        }
+        if(x<0){
+            if(facingLeft===false){
+                moveRight();
+            }
+            if(facingLeft===true){
+                playSprite(turn);
+                setTimeout(moveRight,3000);
+            }
         }
     }
-    //if isMoving is false... aka horse is still
     else{
-        //use .gif to show idle animation
         playSprite(idle);
+    }
+}
+
+//determines what gif is used to show horse moving to the left
+function moveLeft(){
+
+    //the horse is facing left
+    facingLeft = true;
+
+    if(timePressed<1000){
+        playSprite(walk);
+    }
+    if(timePressed>1000 && timePressed<2000){
+        playSprite(trot);
+    }
+    if(timePressed>2000){
+        playSprite(canter);
+    }
+}
+
+function moveRight(){
+
+    //the horse is facing right
+    facingLeft = false;
+
+    //picks gif based on time between press and release
+    if(timePressed<1000){
+        playSprite(walk);
+    }
+    if(timePressed>1000 && timePressed<2000){
+        playSprite(trot);
+    }
+    if(timePressed>2000){
+        playSprite(canter);
     }
 }
 
@@ -278,9 +369,6 @@ function playSprite(sprite){
 // }
 
 // let fact;
-let a=0;
-let b=100;
-let loaded = false
 
 // function mouseClicked(){
 //     b = loadTime();
@@ -313,29 +401,42 @@ let loaded = false
 
 
 
-function loadScene(){
-    //sets the framerate to 24fps
+// function loadScene(){
+//     //sets the framerate to 24fps
+//     frameRate(24);
+
+//     image(test,0,0,500,500);
+//     //conditional for if its done loading
+//     //if loading is done, display a static image
+//     // if(loaded===true){
+//     //     // image(purple,0,0,500,500);
+//     // }
+//     // //if loading is not done, display a gif and text
+//     // else{
+//     //     image(test,0,0,500,500);
+//     //     // text(horseFact,50,250,200,100);
+//     // }
+
+//     // //loading time is decided based on variables
+//     // if(a>=b){
+//     //     loaded = true;
+//     // }
+//     // else{
+//     //     a++;
+//     // }
+
+// }
+
+
+
+function loadingScreen(){
     frameRate(24);
 
-
-    //conditional for if its done loading
-    //if loading is done, display a static image
-    if(loaded===true){
-        // image(purple,0,0,500,500);
-    }
-    //if loading is not done, display a gif and text
-    else{
-        image(test,0,0,500,500);
-        // text(horseFact,50,250,200,100);
-    }
-
-    // //loading time is decided based on variables
-    // if(a>=b){
-    //     loaded = true;
-    // }
-    // else{
-    //     a++;
-    // }
-
+    image(canter,200,0,400,400);
+    text("working now but if you click it changes lol",200,400);
+    text(fact,300,300);
 }
-//how to store info for horse movement??? I could do erm. I could do a json file? can i do that?
+
+function loadedScreen(){
+    text("click to continue to Open World",200,400,300,500);
+}
