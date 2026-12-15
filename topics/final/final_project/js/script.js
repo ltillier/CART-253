@@ -115,6 +115,7 @@ function openWorld(){
     drawHorse();
     //determines whether horse is moving (and in what direction), and how long
     moving();
+    console.log(facingLeft, turning);
 
 }
 
@@ -127,7 +128,7 @@ let timeStart;
 let timePressed;
 let gait;
 let facingLeft = undefined;
-let targetLeft = undefined;
+let turning = false;
 
 function mousePressed(){
     timeStart = millis();
@@ -136,31 +137,6 @@ function mousePressed(){
     fact = random(horseData.facts);
 
 }
-
-
-//scene moves based on mouse click - when mouse button released, scene moves accordingly
-// function mouseReleased(){
-//         //testing out doing literally everything with one event handler
-//         //ok so the other thing i tried didn't work, so we're just gonna work on loading
-//         // if(sceneIndex < 3){
-//         // sceneIndex++;
-//         // }
-
-//         //record time between press and release
-//         timePressed = millis() - timeStart;
-
-//         isMoving = true;
-//         //determine distance to move (from function)
-//         d = checkDistance();
-//         //determine target x coordinate for background
-//         targetX = testview.x+d;
-
-//         //testing negative thingy ahahah
-//         x = abs(d)/d;
-
-
-
-// }
 
 //better version of mouseReleased, it handles the scene transitions
 function mouseReleased(){
@@ -172,7 +148,7 @@ function mouseReleased(){
     //calculate distance between mouseX and playerX
     d = checkDistance();
     //determine target X coordinate for background
-    targetX = testview.x+d;
+    targetX = int(testview.x+d);
 
     //pick random horse fact
 
@@ -190,105 +166,77 @@ function mouseReleased(){
     }
     x = abs(d)/d;
 
-    if(x>0){
-        targetLeft = true;
-    }
-    if(x<0){
-        targetLeft = false;
-    }
 }
-
-
-
 
 //callback function for loading :P
 function itsLoaded(){
     scene = "loaded"
 }
 
-//function that determines whether the horse is moving
+//function that determines whether the background is moving
 function moving(){
     //only run this if the mouse is clicked/if isMoving is true!
     if(isMoving===true){
         //move it
-        //move the background to the right (positive)
-        if(x>0 && facingLeft === false){
-            if(testview.x<targetX){
-                testview.x+=1;
+        //if you want the horse to 'move' left aka background goes right aka +
+        if(targetX>0){
+            //if the horse is facing left already aka no turn animation needed
+            if(facingLeft===true){
+                myfunction();
             }
-            if(testview.x>=targetX){
-                isMoving = false;
+            //otherwise, delay the background movement so it matches the turn time
+            else{
+                // setTimeout(myfunction(),2500);
             }
         }
-        if(x>0 && facingLeft===true){
-            
-        }
-        //move background to the left (negative)
-        if(x<0){
-            if(testview.x>targetX){
-                testview.x-=1;
+        //if you want the horse to 'move' right aka background goes left aka -
+        if(targetX<0){
+            //if the horse is facing right already aka no delay needed
+            if(facingLeft===false){
+                myfunction();
             }
-            if(testview.x<=targetX){
-                isMoving = false;
+            //otherwise delay bg movement to sync with turn time
+            else{
+                // setTimeout(myfunction(),2500);  
             }
         }
     }
-    
 }
 
-function myFunction(){
-    
-    if(x>0 && facingLeft === false){
-            if(testview.x<targetX){
-                testview.x+=1;
-            }
-            if(testview.x>=targetX){
-                isMoving = false;
-            }
-        }
+// moves background left or right depending on whether targetx is to the left or right of testview.x
+function myfunction(){
+    if(testview.x < targetX && facingLeft === true){
+        moveBackground(1);
+    }
+    else if(testview.x > targetX && facingLeft === false){
+        moveBackground(-1);
+    }
+    else{
+        isMoving = false;
+    }
 }
 
+//moves background at different speeds depending on timePressed
+function moveBackground(direction){
+    if(timePressed<1000){
+        testview.x+=1*direction;
+    }
+    else if(timePressed>1000 && timePressed<2000){
+        testview.x+=2*direction;
+    }
+    else if(timePressed>2000 && timePressed<3000){
+        testview.x+=3*direction;
+    }
+    else if(timePressed>3000){
+        testview.x+=4*direction; 
+    }
+}
 
 //function to check the distance between horse and mouse; returns it negative :P
 function checkDistance(){
     let d = mouseX-horse.x;
     return -d;
 }
-
-
-
-// function drawHorse(){
-//     // fill(horseColor);
-//     // ellipse(horse.x,horse.y,horse.size);
-
-//     //testing conditional for displaying horse gaits
-//     if(isMoving===true){
-//         //use .gif to show movement
-//         //if background is moving right (horse 'moving' left)
-//         if(x>0){
-//             //play gif of horse walking left
-//         }
-//         //if background is moving left
-//         if(x<0){
-//             //play gif of horse walking right
-//             if(timePressed<2000){
-//                 playSprite(walk);
-//             }
-//             else if(timePressed<4000 && timePressed>2000){
-//                 playSprite(trot);
-//             }
-//             else if(timePressed>4000){
-//                 playSprite(canter);
-//             }
-            
-//         }
-//     }
-//     //if isMoving is false... aka horse is still
-//     else{
-//         //use .gif to show idle animation
-//         playSprite(idle);
-//     }
-// }
 
 //new drawHorse function that hopefully works both ways
 function drawHorse(){
@@ -299,7 +247,11 @@ function drawHorse(){
             }
             if(facingLeft===false){
                 playSprite(turn);
-                setTimeout(moveLeft,3000);
+                if(turning === false){
+                    setTimeout(moveLeft,3000);
+                    turning = true;
+                }
+                
             }
         }
         if(x<0){
@@ -308,7 +260,10 @@ function drawHorse(){
             }
             if(facingLeft===true){
                 playSprite(turn);
-                setTimeout(moveRight,3000);
+                if(turning === false){                
+                    setTimeout(moveRight, 3000);
+                    turning = true;
+                }
             }
         }
     }
@@ -319,6 +274,8 @@ function drawHorse(){
 
 //determines what gif is used to show horse moving to the left
 function moveLeft(){
+
+    turning = false;
 
     //the horse is facing left
     facingLeft = true;
@@ -335,6 +292,8 @@ function moveLeft(){
 }
 
 function moveRight(){
+
+    turning = false;
 
     //the horse is facing right
     facingLeft = false;
