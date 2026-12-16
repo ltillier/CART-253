@@ -21,7 +21,8 @@ let spells = [
         x:200,
         y:200,
         speed:5,
-        size:25
+        size:25,
+        direction:1
 
 
     }
@@ -62,10 +63,12 @@ function mousePressed(){
 
 function createSpell(){
     let spell = {
-        x:mouseX,
-        y:mouseY,
-        speed:random(0,100),
-        size:random(5,100)
+        x:invoker.x,
+        y:invoker.y,
+        speed:random(0,50),
+        size:random(5,100),
+        directionX:random(-1,1),
+        directionY:random(-1,1)
     }
     
     return spell;
@@ -78,7 +81,15 @@ function drawSpell(spell){
     pop();
 }
 
+
 function moveSpell(spell){
-    spell.x += random(-spell.speed,spell.speed);
-    spell.y += random(-spell.speed, spell.speed);
+    spell.x += spell.directionX*spell.speed;
+    spell.y += spell.directionY*spell.speed;
+
+    if(spell.x>=width || spell.x<=0){
+        spell.directionX = spell.directionX*-1;
+    }
+    if(spell.y>=height || spell.y<=0){
+        spell.directionY = spell.directionY*-1;
+    }
 }
