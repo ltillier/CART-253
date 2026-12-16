@@ -68,7 +68,8 @@ function createSpell(){
         speed:random(0,50),
         size:random(5,100),
         directionX:random(-1,1),
-        directionY:random(-1,1)
+        directionY:random(-1,1),
+        lasts:100
     }
     
     return spell;
@@ -93,3 +94,9 @@ function moveSpell(spell){
         spell.directionY = spell.directionY*-1;
     }
 }
+
+// function removeSpell(spell){
+//     if(spell.lasts=0){
+//         spell.splice(spell)
+//     }
+// }

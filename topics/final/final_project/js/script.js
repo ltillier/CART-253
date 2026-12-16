@@ -29,10 +29,18 @@ let testview={
 //testing my walk animation
 let walkLeft = undefined;
 let walkRight = undefined;
-let trot = undefined;
-let canter = undefined;
-let turn = undefined;
-let idle = undefined;
+
+let trotLeft = undefined;
+let trotRight= undefined;
+
+let canterLeft = undefined;
+let canterRight = undefined;
+
+let turnLeft = undefined;
+let turnRight = undefined;
+
+let idleLeft = undefined;
+let idleRight = undefined;
 
 let horse={
     x:500,
@@ -56,15 +64,21 @@ textAlign(CENTER);
 
 titleScreen = await loadImage('assets/images/clown.png');
 
-idle = await loadImage('assets/images/sprites/idle.gif');
+idleLeft = await loadImage('assets/images/sprites/idle_left.png');
+idleRight = await loadImage('assets/images/sprites/idle_right.png');
 
 //loading images for walk animation
 walkLeft = await loadImage('assets/images/sprites/walk_left.gif');
 walkRight = await loadImage('assets/images/sprites/walk_right.gif');
 
-trot  = await loadImage('assets/images/sprites/walk_test.gif');
-canter = await loadImage('assets/images/sprites/canter.gif');
-turn = await loadImage('assets/images/sprites/turn.gif');
+trotLeft  = await loadImage('assets/images/sprites/trot_left.gif');
+trotRight = await loadImage('assets/images/sprites/trot_right.gif');
+
+canterLeft = await loadImage('assets/images/sprites/canter_left.gif');
+canterRight = await loadImage('assets/images/sprites/canter_right.gif');
+
+turnLeft = await loadImage('assets/images/sprites/turn_left.gif');
+turnRight = await loadImage('assets/images/sprites/turn_right.gif');
 
 
 testbg = await loadImage('assets/images/background/background_paper.jpg');
@@ -250,9 +264,9 @@ function drawHorse(){
                 moveLeft();
             }
             else {
-                playSprite(turn);
+                playSprite(turnLeft);
                 if(turning === false){
-                    setTimeout(moveLeft,3000);
+                    setTimeout(moveLeft,2000);
                     turning = true;
                 }
                 
@@ -263,16 +277,21 @@ function drawHorse(){
                 moveRight();
             }
             else {
-                playSprite(turn);
+                playSprite(turnRight);
                 if(turning === false){                
-                    setTimeout(moveRight, 3000);
+                    setTimeout(moveRight, 2000);
                     turning = true;
                 }
             }
         }
     }
     else{
-        playSprite(idle);
+        if(facingLeft === true){
+            playSprite(idleLeft);
+        }
+        else{
+            playSprite(idleRight);
+        }
     }
 }
 
@@ -288,10 +307,10 @@ function moveLeft(){
         playSprite(walkLeft);
     }
     if(timePressed>1000 && timePressed<2000){
-        playSprite(trot);
+        playSprite(trotLeft);
     }
     if(timePressed>2000){
-        playSprite(canter);
+        playSprite(canterLeft);
     }
 }
 
@@ -308,10 +327,10 @@ function moveRight(){
         playSprite(walkRight);
     }
     if(timePressed>1000 && timePressed<2000){
-        playSprite(trot);
+        playSprite(trotRight);
     }
     if(timePressed>2000){
-        playSprite(canter);
+        playSprite(canterRight);
     }
 }
 
@@ -324,7 +343,7 @@ function playSprite(sprite){
 function loadingScreen(){
     frameRate(24);
 
-    image(canter,width/2,height/2,300,300);
+    image(canterRight,width/2,height/2,300,300);
     text(fact,width/2,275);
 }
 
