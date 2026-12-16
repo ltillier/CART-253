@@ -4,6 +4,7 @@
  * 
  * Final project for CART 253 - click the mouse to move a feral horse around the canvas.
  * The horse moves faster if you click for longer, and moves as far as you click. 
+ * I'm not done yet... but i don't know if I ever will be
  */
 
 "use strict";
@@ -18,10 +19,12 @@
 let titleScreen = undefined;
 
 //test image for background of open world
-let testbackground = undefined;
+let testbg = undefined;
 let testview={
-    x:0,
-    y:0
+    x:500,
+    y:150,
+    width:6000,
+    height:300
 }
 //testing my walk animation
 let walkLeft = undefined;
@@ -33,7 +36,7 @@ let idle = undefined;
 
 let horse={
     x:500,
-    y:200,
+    y:250,
     size:50,
 }
 
@@ -48,6 +51,8 @@ async function setup() {
     //creates a wide, short canvas
 createCanvas(1000,300);
 background(250);
+imageMode(CENTER);
+textAlign(CENTER);
 
 titleScreen = await loadImage('assets/images/clown.png');
 
@@ -62,9 +67,11 @@ canter = await loadImage('assets/images/sprites/canter.gif');
 turn = await loadImage('assets/images/sprites/turn.gif');
 
 
-testbackground = await loadImage('assets/images/background/background_placeholder.jpg');
+testbg = await loadImage('assets/images/background/background_paper.jpg');
 
 horseData = await loadJSON('assets/data/facts.json');
+
+
 
 }
 
@@ -74,7 +81,7 @@ horseData = await loadJSON('assets/data/facts.json');
 function draw() {
 
 if(scene==='title'){
-image(titleScreen,0,0,500,500);
+    titleScene();
 }
 
 if(scene==='loading'){
@@ -93,11 +100,23 @@ if(scene==='panorama'){
 }
 }
 
+function titleScene(){
+    background(250);
+    push();
+    noStroke();
+    fill(50);
+    rect(250,200,500,50,20);
+    pop();
+    push();
+    fill(255);
+    text("click to play",width/2,225);
+    pop();
+}
 
 //function that sets up the world you can play in
 function openWorld(){
     //standin for background
-    image(testbackground,testview.x,0,2000,500);
+    image(testbg,testview.x,testview.y,testview.width,testview.height);
     //function that 'draws' player horse - plays gifs depending on what is being done
     drawHorse();
     //determines whether horse is moving (and in what direction), and how long
@@ -112,7 +131,6 @@ let movingLeft;
 let timeStart;
 let timePressed;
 let loadTime;
-let gait;
 let facingLeft = false;
 let turning = false;
 
@@ -123,13 +141,13 @@ function mousePressed(){
     fact = random(horseData.facts);
 
     //picks random integer to determine time spent on 'loading' scene
-    loadTime = int(random(1000,5000));
+    loadTime = int(random(3000,10000));
 
 }
 
-//better version of mouseReleased, it handles the scene transitions
+//handles the scene transitions and the movement.... pretty much everything that happens happens here
 function mouseReleased(){
-    //functions that do something (forget the term lol)
+    //functions that do something
     
     //calculate time between press and release
     timePressed = millis() - timeStart;
@@ -302,22 +320,15 @@ function playSprite(sprite){
     image(sprite,horse.x,horse.y,120,100);
 }
 
-// //function for random load time
-// function loadTime(){
-//     let loadTime = random(24,240);
-//     return loadTime;
-// }
-
 //displays when the scene is 'loading', displays gif and text
 function loadingScreen(){
     frameRate(24);
 
-    image(canter,200,0,400,400);
-    text("working now but if you click it changes lol",200,400);
-    text(fact,300,300);
+    image(canter,width/2,height/2,300,300);
+    text(fact,width/2,275);
 }
 
 //displays when the scene is done 'loading'
 function loadedScreen(){
-    text("click to continue to Open World",200,400,300,500);
+    text("click to continue to Open World",width/2,275);
 }

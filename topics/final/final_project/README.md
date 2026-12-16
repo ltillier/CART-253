@@ -1,4 +1,4 @@
-# FERAL HORSE
+# FERAL HORSE SIMULATOR
 
 Laurel Tillier
 
@@ -6,15 +6,14 @@ Laurel Tillier
 
 ## Description
 
-This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
+CART 253 final project. Click to move the horse - the longer you click, the faster the horse runs. During the loading screen, you can click to change what true horse fact is shown. All true horse facts were verified personally by me.
 
 ## Attribution
 
 This bit should attribute any code, assets or other elements used taken from other sources. For example:
 
 > - This project uses [p5.js](https://p5js.org).
-> - The clown image is a capture of the clown from the Apple emoji character set.
-> - The barking sound effect is "single dog bark 1" by crazymonke9 from freesound.org: https://freesound.org/people/crazymonke9/sounds/418107/
+> - My dad helped me figure out specific portions - specifically, getting the sprite to show itself turning around. That was a pain in the ass. #thanksdadgpt
 
 ## License
 

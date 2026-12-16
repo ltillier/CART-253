@@ -36,7 +36,7 @@
                         "description": "Dominant. Reduces both red and black pigment, with a dosage effect - two copies of the gene produce a more pronounced dilution. Shares a location with Pearl",
                         "alleles":
                         [
-                            "n/n","n/Cr","Cr/Cr"
+                            "Cr/Cr","Cr/n","n/n"
                         ]
                     },
                     {
