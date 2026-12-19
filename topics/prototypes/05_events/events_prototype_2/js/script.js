@@ -2,8 +2,9 @@
  * Bomb Defuser
  * Laurel Tillier
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * UNFINISHED - press a button to cut the wire! press r for red, g for green, and b for blue.
+ * by the way, I set it up so the color you press doesn't matter, all that matters is where your mouse is
+ * #misdirection
  */
 
 "use strict";

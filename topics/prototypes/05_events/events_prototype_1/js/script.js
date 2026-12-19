@@ -2,8 +2,7 @@
  * Drive A Manual Car
  * Laurel Tillier
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * UNFINISHED - press different keys to move the gearstick and shift! 
  */
 
 "use strict";
