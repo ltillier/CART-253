@@ -37,8 +37,12 @@ __NOTE THAT THINGS THAT ARE NOT DONE LINK TO 'PLACEHOLDER IMAGE' (horse) INSTEAD
 
 ### Events
 - [prototype 1](https://ltillier.github.io/CART-253/topics/prototypes/05_events/events_prototype_01)
+[view code](https://github.com/ltillier/CART-253/blob/411b2377a96a1ea4282e16b354d626a29a2b79a3/topics/prototypes/05_events/events_prototype_1/js/script.js)
 - [prototype 2](https://ltillier.github.io/CART-253/topics/prototypes/05_events/events_prototype_02)
+[view code](https://github.com/ltillier/CART-253/blob/411b2377a96a1ea4282e16b354d626a29a2b79a3/topics/prototypes/05_events/events_prototype_2/js/script.js)
 - [prototype 3](https://ltillier.github.io/CART-253/topics/prototypes/05_events/events_prototype_03)
+[view code](https://github.com/ltillier/CART-253/blob/411b2377a96a1ea4282e16b354d626a29a2b79a3/topics/prototypes/05_events/events_prototype_3/js/script.js)
 
 ### final prototype
 - [feral horse game](https://ltillier.github.io/CART-253/topics/final/final_project)
+[view code](https://github.com/ltillier/CART-253/blob/411b2377a96a1ea4282e16b354d626a29a2b79a3/topics/final/final_project/js/script.js)
